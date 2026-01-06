@@ -6,6 +6,10 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doOnTextChanged
+import com.example.actividadfsicaysensores.model.ActivitySession
+import java.time.LocalDateTime
+
+val MAX_ACTIVITY_DURATION_IN_MINUTES = 60
 
 class ActivityRegistry : AppCompatActivity() {
 
@@ -18,14 +22,16 @@ class ActivityRegistry : AppCompatActivity() {
         val btnSaveActivity = findViewById<Button>(R.id.btnSaveActivity)
         btnSaveActivity.setEnabled(false)
 
+        // Keeps submit activity button disabled if any of the required fields is empty.
         fun updateButtonIsEnabledState(etList: List<EditText>, btn: Button) {
             for (et in etList) {
                 if (!et.text.toString().trim().isNotEmpty()) {
-                    return btn.setEnabled(false)
+                    btn.setEnabled(false)
+                    return
                 }
             }
 
-            return btn.setEnabled(true)
+            btn.setEnabled(true)
         }
 
         fun clearEditTexts(etList: List<EditText>) {
@@ -44,6 +50,46 @@ class ActivityRegistry : AppCompatActivity() {
         }
 
         btnSaveActivity.setOnClickListener {
+            val activityName = etActivityName.text.toString().trim()
+            val durationText = etActivityDuration.text.toString().trim()
+
+            val duration = durationText.toDoubleOrNull()
+
+            // Right now it's not possible for the user to add negative numbers as I've defined the ET as numberDecimal
+            // if this type is ever changed to numberSigned then this validation is relevant.
+            if (duration == null || duration <= 0) {
+                Toast.makeText(
+                    this,
+                    "Por favor ingrese una duración válida mayor a 0",
+                    Toast.LENGTH_LONG
+                ).show()
+                return@setOnClickListener
+            }
+
+            if (duration > MAX_ACTIVITY_DURATION_IN_MINUTES) {
+                val errorMessage = "La duración no puede exceder 1 hora ($MAX_ACTIVITY_DURATION_IN_MINUTES minutos)"
+                etActivityDuration.error = errorMessage
+                Toast.makeText(
+                    this,
+                    errorMessage,
+                    Toast.LENGTH_LONG
+                ).show()
+                return@setOnClickListener
+            }
+
+            val createdSession = ActivitySession(
+                name = activityName,
+                duration = duration,
+            )
+
+            // TODO: actually add createdSession to ReciclerView list.
+
+            Toast.makeText(
+                this,
+                "Actividad guardada: ${createdSession.name} - ${createdSession.duration} min",
+                Toast.LENGTH_LONG
+            ).show()
+
             clearEditTexts(requiredFields)
         }
 

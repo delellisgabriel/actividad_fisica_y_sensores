@@ -1,7 +1,10 @@
 package com.example.actividadfsicaysensores.model
 
-data class ActivitySession (
+import java.time.LocalDateTime
+import java.util.Date
+
+data class ActivitySession(
     val name: String,
-    val duration: Int,
-    val date: String
+    val duration: Double, // in minutes
+    val dateTime: Date = Date()
 )
