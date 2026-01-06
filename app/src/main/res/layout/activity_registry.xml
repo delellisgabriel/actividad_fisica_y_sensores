@@ -4,13 +4,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:fitsSystemWindows="true"
     android:padding="26dp"
     >
 
 
     <TextView
-        android:id="@+id/textView"
+        android:id="@+id/tvActivityViewTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Registro de actividad"
@@ -20,24 +19,31 @@
         />
 
     <EditText
-        android:id="@+id/editTextText"
+        android:id="@+id/etActivityName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ems="10"
         android:inputType="text"
-        android:text="Nombre de la actividad" />
+        android:hint="Nombre de la actividad" />
 
     <EditText
-        android:id="@+id/editTextText2"
+        android:id="@+id/etActivityDuration"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ems="10"
         android:inputType="numberDecimal"
-        android:text="Duración (en minutos)" />
+        android:hint="Duración (en minutos)" />
 
     <Button
-        android:id="@+id/button"
+        android:id="@+id/btnSaveActivity"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Button" />
+        android:text="Guardar actividad"
+        />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
 </LinearLayout>
