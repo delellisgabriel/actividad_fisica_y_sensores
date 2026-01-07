@@ -1,5 +1,6 @@
 package com.example.actividadfsicaysensores
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -22,6 +23,8 @@ class ActivityRegistry : AppCompatActivity() {
         val etActivityDuration = findViewById<EditText>(R.id.etActivityDuration)
         val btnSaveActivity = findViewById<Button>(R.id.btnSaveActivity)
         val rvActivitySessionsList = findViewById<RecyclerView>(R.id.rvActivitySessionsList)
+        val btnNavigateToOtherView = findViewById<Button>(R.id.btnNavigateToOtherView)
+        val btnCloseSession = findViewById<Button>(R.id.btnCloseSession)
 
         // Setup RecyclerView with adapter
         val activityAdapter = ActivitySessionAdapter()
@@ -106,6 +109,27 @@ class ActivityRegistry : AppCompatActivity() {
             ).show()
 
             clearEditTexts(requiredFields)
+        }
+
+        btnNavigateToOtherView.setOnClickListener {
+            startActivity(Intent(this, StatsActivity::class.java))
+        }
+
+        btnCloseSession.setOnClickListener {
+            // Clear any saved user data
+            val sharedPreferences = getSharedPreferences("user_prefs", MODE_PRIVATE)
+            sharedPreferences.edit().clear().apply()
+
+            // Show confirmation message
+            Toast.makeText(
+                this,
+                "Sesión cerrada",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            // Close all activities and return to login/main
+            finishAffinity()
+
         }
     }
 }
