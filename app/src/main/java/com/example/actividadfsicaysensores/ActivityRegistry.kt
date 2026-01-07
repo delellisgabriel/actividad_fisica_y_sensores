@@ -6,8 +6,10 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doOnTextChanged
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.actividadfsicaysensores.model.ActivitySession
-import java.time.LocalDateTime
+
 
 val MAX_ACTIVITY_DURATION_IN_MINUTES = 60
 
@@ -20,9 +22,14 @@ class ActivityRegistry : AppCompatActivity() {
         val etActivityName = findViewById<EditText>(R.id.etActivityName)
         val etActivityDuration = findViewById<EditText>(R.id.etActivityDuration)
         val btnSaveActivity = findViewById<Button>(R.id.btnSaveActivity)
+        // recycler view that will hold the added activities
+        val rvActivitySessionsList = findViewById<RecyclerView>(R.id.rvActivitySessionsList)
+        val activityAdapter = ActivitySessionAdapter()
+        rvActivitySessionsList.layoutManager = LinearLayoutManager(this)
+        rvActivitySessionsList.adapter = activityAdapter
         btnSaveActivity.setEnabled(false)
 
-        // Keeps submit activity button disabled if any of the required fields is empty.
+        // Keeps submit activity button disabled if any of the required fields is empty
         fun updateButtonIsEnabledState(etList: List<EditText>, btn: Button) {
             for (et in etList) {
                 if (!et.text.toString().trim().isNotEmpty()) {
@@ -78,11 +85,11 @@ class ActivityRegistry : AppCompatActivity() {
             }
 
             val createdSession = ActivitySession(
-                name = activityName,
-                duration = duration,
+                activityName,
+                duration,
             )
 
-            // TODO: actually add createdSession to ReciclerView list.
+            activityAdapter.addActivity(createdSession)
 
             Toast.makeText(
                 this,

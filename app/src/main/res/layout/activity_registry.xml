@@ -12,6 +12,7 @@
         android:id="@+id/tvActivityViewTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:text="Registro de actividad"
         android:textSize="28sp"
         android:textStyle="bold"
@@ -42,6 +43,7 @@
         />
 
     <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvActivitySessionsList"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
