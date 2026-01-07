@@ -11,9 +11,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.actividadfsicaysensores.model.ActivitySession
 
-val MAX_ACTIVITY_DURATION_IN_MINUTES = 60
-
 class ActivityRegistry : AppCompatActivity() {
+    private val MAX_ACTIVITY_DURATION_IN_MINUTES = 60
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -111,8 +110,9 @@ class ActivityRegistry : AppCompatActivity() {
             clearEditTexts(requiredFields)
         }
 
+        btnNavigateToOtherView.text = "tiempo real"
         btnNavigateToOtherView.setOnClickListener {
-            startActivity(Intent(this, StatsActivity::class.java))
+            startActivity(Intent(this, RealtimeSession::class.java))
         }
 
         btnCloseSession.setOnClickListener {
