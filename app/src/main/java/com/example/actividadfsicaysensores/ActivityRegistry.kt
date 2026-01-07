@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.actividadfsicaysensores.model.ActivitySession
 
-
 val MAX_ACTIVITY_DURATION_IN_MINUTES = 60
 
 class ActivityRegistry : AppCompatActivity() {
@@ -22,14 +21,19 @@ class ActivityRegistry : AppCompatActivity() {
         val etActivityName = findViewById<EditText>(R.id.etActivityName)
         val etActivityDuration = findViewById<EditText>(R.id.etActivityDuration)
         val btnSaveActivity = findViewById<Button>(R.id.btnSaveActivity)
-        // recycler view that will hold the added activities
         val rvActivitySessionsList = findViewById<RecyclerView>(R.id.rvActivitySessionsList)
+
+        // Setup RecyclerView with adapter
         val activityAdapter = ActivitySessionAdapter()
         rvActivitySessionsList.layoutManager = LinearLayoutManager(this)
         rvActivitySessionsList.adapter = activityAdapter
+
+        // Initial states
         btnSaveActivity.setEnabled(false)
 
-        // Keeps submit activity button disabled if any of the required fields is empty
+        /**
+         * Enables/disables a button based on whether all EditTexts in the list have non-empty text
+         */
         fun updateButtonIsEnabledState(etList: List<EditText>, btn: Button) {
             for (et in etList) {
                 if (!et.text.toString().trim().isNotEmpty()) {
@@ -37,16 +41,19 @@ class ActivityRegistry : AppCompatActivity() {
                     return
                 }
             }
-
             btn.setEnabled(true)
         }
 
+        /**
+         * Clears text from all EditTexts in the list
+         */
         fun clearEditTexts(etList: List<EditText>) {
             etList.forEach { et -> et.setText("")}
         }
 
         val requiredFields = listOf(etActivityName, etActivityDuration)
 
+        // Text change listener - validates required fields on every text change
         val textChangeListener: (CharSequence?, Int, Int, Int) -> Unit =
             { _, _, _, _ ->
                 updateButtonIsEnabledState(requiredFields, btnSaveActivity)
@@ -56,14 +63,15 @@ class ActivityRegistry : AppCompatActivity() {
             editText.doOnTextChanged(textChangeListener)
         }
 
+        // Save activity button click handler
         btnSaveActivity.setOnClickListener {
             val activityName = etActivityName.text.toString().trim()
             val durationText = etActivityDuration.text.toString().trim()
-
             val duration = durationText.toDoubleOrNull()
 
-            // Right now it's not possible for the user to add negative numbers as I've defined the ET as numberDecimal
-            // if this type is ever changed to numberSigned then this validation is relevant.
+            // Validate duration is a valid positive number
+            // Note: inputType="numberDecimal" prevents negative input, but this validation
+            // remains relevant if inputType changes to "numberSigned"
             if (duration == null || duration <= 0) {
                 Toast.makeText(
                     this,
@@ -99,7 +107,5 @@ class ActivityRegistry : AppCompatActivity() {
 
             clearEditTexts(requiredFields)
         }
-
     }
-
 }
