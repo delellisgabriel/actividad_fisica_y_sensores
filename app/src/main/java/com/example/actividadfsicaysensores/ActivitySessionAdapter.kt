@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.actividadfsicaysensores.model.ActivitySession
+import java.util.Date
 import java.util.Locale
 
 class ActivitySessionAdapter (private val activities: MutableList<ActivitySession> = mutableListOf()) : RecyclerView.Adapter<ActivitySessionAdapter.VH>() {
@@ -28,13 +29,17 @@ class ActivitySessionAdapter (private val activities: MutableList<ActivitySessio
 
         holder.etActivityName.text = activity.name
         holder.etActivityDuration.text = "${activity.duration} minutos"
-        holder.tvActivityDate.text = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(activity.dateTime)
+        holder.tvActivityDate.text = activity.dateTime.toFormattedString()
     }
 
     override fun getItemCount(): Int = activities.size
 
+    // Adds single activity to activities list
     fun addActivity(activity: ActivitySession) {
         activities.add(activity)
         notifyDataSetChanged()
     }
+
+    // Output example: 01/07/2026 14:30
+    fun Date.toFormattedString(pattern: String = "dd/MM/yyyy HH:mm"): String = SimpleDateFormat(pattern, Locale.getDefault()).format(this)
 }
