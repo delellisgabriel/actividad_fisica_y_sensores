@@ -5,6 +5,19 @@
     <color name="purple_700">#FF3700B3</color>
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
+
     <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+
+    <!-- Background -->
+    <color name="grey">#EAEAEA</color>
+    <color name="gray">@color/grey</color>
+    <color name="background">@color/grey</color>
+
+    <!-- Text -->
+    <color name="text">#252A34</color>
+
+    <!-- Actions / Buttons -->
+    <color name="action">#08D9D6</color>
+    <color name="danger">#FF2E63</color>
 </resources>

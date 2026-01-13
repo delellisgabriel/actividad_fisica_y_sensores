@@ -6,20 +6,31 @@
 
     android:elevation="4dp">
 
-    <Button
-        android:id="@+id/btnNavigateToOtherView"
-        android:layout_width="0dp"
+    <LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:layout_marginEnd="8dp"
-        android:text="Ir a otra vista" />
+        android:orientation="horizontal"
+        android:elevation="4dp">
 
-    <Button
-        android:id="@+id/btnCloseSession"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:layout_marginStart="8dp"
-        android:text="Cerrar sesión" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNavigateToOtherView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="Ir a otra vista" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCloseSession"
+            style="@style/Widget.Button.Danger"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Cerrar sesión" />
+
+    </LinearLayout>
 
 </LinearLayout>

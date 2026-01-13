@@ -8,6 +8,7 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -21,7 +22,7 @@ class RealtimeSession : AppCompatActivity(), SensorEventListener {
 
     private lateinit var llRoot: LinearLayout
     private lateinit var tvMovementStatus: TextView
-    private lateinit var tvAccelerometerData: TextView
+    private lateinit var imgPikachuState: ImageView
 
     // Thresholds for movement detection
     private val LIGHT_MOVEMENT_THRESHOLD = 1.0f
@@ -33,6 +34,7 @@ class RealtimeSession : AppCompatActivity(), SensorEventListener {
 
         llRoot = findViewById(R.id.llRealtimeSessionRoot)
         tvMovementStatus = findViewById(R.id.tvMovementStatus)
+        imgPikachuState = findViewById(R.id.pikachuStatusImage)
 
         // Setup sensor
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
@@ -94,14 +96,17 @@ class RealtimeSession : AppCompatActivity(), SensorEventListener {
     private fun updateMovementStatus(acceleration: Float) {
         when {
             acceleration < LIGHT_MOVEMENT_THRESHOLD -> {
+                imgPikachuState.setImageResource(R.drawable.normal_pikachu)
                 tvMovementStatus.text = "Sin movimiento"
                 llRoot.setBackgroundColor(Color.parseColor("#E8F5E9")) // Light green
             }
             acceleration < INTENSE_MOVEMENT_THRESHOLD -> {
+                imgPikachuState.setImageResource(R.drawable.surprised)
                 tvMovementStatus.text = "Movimiento suave"
                 llRoot.setBackgroundColor(Color.parseColor("#FFF9C4")) // Light yellow
             }
             else -> {
+                imgPikachuState.setImageResource(R.drawable.dizzy_pikachu)
                 tvMovementStatus.text = "Movimiento intenso"
                 llRoot.setBackgroundColor(Color.parseColor("#FFCDD2")) // Light red
             }
